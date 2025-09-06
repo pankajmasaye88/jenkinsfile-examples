@@ -1,0 +1,15 @@
+pipeline{
+    agent any
+    stages{
+        stage('Dev'){
+            steps{
+                git 'https://github.com/pankajmasaye88/go-webapp-sample.git'
+            }
+    }
+     stage('UAT'){
+            steps{
+                git 'https://github.com/pankajmasaye88/go-webapp-sample.git'
+            }
+        }
+    }
+}

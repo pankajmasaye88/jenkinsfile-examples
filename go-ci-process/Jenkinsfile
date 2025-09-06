@@ -1,0 +1,14 @@
+pipeline{
+    agent any
+    environment {
+        GO111MODULE='on'
+    }
+    stages{
+        stage('Test'){
+            steps {
+                git 'https://github.com/pankajmasaye88/go-webapp-sample.git'
+                sh 'go test ./...'
+            }
+        }
+    }
+}

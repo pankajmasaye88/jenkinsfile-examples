@@ -1,0 +1,20 @@
+pipeline {
+    agent any
+    environment {
+        GO111MODULE='on'
+    }
+    stages{
+        stage('Development'){
+            steps{
+                git 'https://github.com/pankajmasaye88/go-webapp-sample.git'
+            }
+        }
+        stage('Building our image'){
+            steps{
+                script{
+                    app = docker.build("go-webapp-sample")
+                }
+            }
+        }
+    }
+}
